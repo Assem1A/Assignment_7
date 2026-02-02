@@ -1,0 +1,34 @@
+import { Model, DataTypes } from "sequelize";
+import { seq } from "../connection.js";
+
+export class postModel extends Model {}
+
+postModel.init(
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true
+    },
+
+    title: {
+      type: DataTypes.STRING,
+      allowNull: false
+    },
+
+    content: {
+      type: DataTypes.TEXT,
+      allowNull: false
+    },
+
+    userId: {
+      type: DataTypes.INTEGER,
+      allowNull: false
+    }
+  },
+  {
+    sequelize:seq,
+    modelName: "Post",
+    paranoid: true,          
+    timestamps: true         
+  })
